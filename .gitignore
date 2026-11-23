@@ -1,0 +1,10 @@
+
+# Keep local API credentials out of GitHub.
+.env
+.env.*
+
+# Allow example environment files without real credentials.
+!.env.example
+
+# Ignore installed Node.js dependencies.
+node_modules/
