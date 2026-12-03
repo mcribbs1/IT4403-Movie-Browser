@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Movie Browser</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <h1>Movie Browser</h1>
+      <nav aria-label="Main navigation">
+        <button type="button" id="nav-trending" aria-current="page">
+          Trending
+        </button>
+        <button type="button" id="nav-popular">Popular</button>
+        <button type="button" id="nav-watchlist">
+          Watchlist (<span id="wl-count">0</span>)
+        </button>
+      </nav>
+      <form id="search-form" role="search">
+        <label for="search-input" class="sr-only">Search movies by title</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search movies…"
+          required
+        />
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <section class="controls" aria-label="Filter">
+      <label for="genre-select">Genre</label>
+      <select id="genre-select">
+        <option value="">All genres</option>
+      </select>
+    </section>
+
+    <main id="main" tabindex="-1">
+      <h2 id="view-title">Trending Movies</h2>
+      <p id="status" role="status" aria-live="polite"></p>
+      <section
+        id="movie-grid"
+        class="grid"
+        aria-label="Movie results"
+      ></section>
+
+      <article
+        id="movie-details"
+        class="details"
+        hidden
+        aria-labelledby="view-title"
+      ></article>
+    </main>
+
+    <footer>
+      This product uses the TMDB API but is not endorsed or certified by TMDB.
+    </footer>
+    <script type="module" src="js/script.js"></script>
+  </body>
+</html>
