@@ -1,6 +1,16 @@
 
 # IT 4403 - Movie Browser
 
+## Live Website
+
+https://it4403-movie-browser.onrender.com/
+
+The application is hosted on Render, which serves both
+the frontend and Node.js backend.
+
+The application uses Render's free hosting tier, so the
+initial page load may take longer after periods of inactivity.
+
 ## Project Overview
 
 Movie Browser is a responsive single-page application (SPA)
