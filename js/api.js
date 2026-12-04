@@ -1,42 +1,17 @@
 
 /*
-========================================================
-IT 4403 GROUP PROJECT - MOVIE BROWSER
-========================================================
-
+IT 4403 Group Project - Movie Browser
 File: js/api.js
 Developer: Madelyn
 
-Purpose:
-Connect the frontend to our backend movie API.
-
-Madelyn's Responsibilities:
-- Create functions that request movie information.
-- Connect frontend requests to backend endpoints.
-- Handle errors when requests fail.
-
-Tom's Responsibilities:
-- Call these functions from the frontend.
-- Display the returned movie information.
-- Build and style the movie interface.
-
-IMPORTANT:
-The TMDB access token is stored on the backend.
-Do not add the access token to this file.
-
-========================================================
+Connects the frontend to the backend movie API
+and handles API requests and errors.
 */
 
 
-/*
-MADELYN - API REQUEST HELPER
+// API REQUEST HELPER
 
-This function sends requests to our backend and
-returns the JSON response.
-
-It also checks for errors before returning the data.
-*/
-
+// Send a request to the backend and return JSON data.
 async function requestMovies(endpoint) {
     const response = await fetch(endpoint);
 
@@ -45,37 +20,31 @@ async function requestMovies(endpoint) {
         throw new Error(`API request failed: ${response.status}`);
     }
 
-    // Convert the response into JavaScript data.
     return await response.json();
 }
 
 
-/*
-MADELYN - TRENDING MOVIES
+// TRENDING MOVIES
 
-Retrieve movies trending this week.
-*/
+// Retrieve movies trending during the current week.
 export async function getTrendingMovies() {
     return await requestMovies("/api/movies/trending");
 }
 
 
-/*
-MADELYN - POPULAR MOVIES
+// POPULAR MOVIES
 
-Retrieve popular movies.
-*/
+// Retrieve a list of popular movies.
 export async function getPopularMovies() {
     return await requestMovies("/api/movies/popular");
 }
 
 
-/*
-MADELYN - MOVIE SEARCH
+// MOVIE SEARCH
 
-Search for movies using a title entered by the user.
-*/
+// Search for movies using the title entered by the user.
 export async function searchMovies(query) {
+    // Encode spaces and special characters for the URL.
     const encodedQuery = encodeURIComponent(query.trim());
 
     return await requestMovies(
@@ -84,75 +53,25 @@ export async function searchMovies(query) {
 }
 
 
-/*
-MADELYN - MOVIE DETAILS
+// MOVIE DETAILS
 
-Retrieve information and cast for a selected movie.
-*/
+// Retrieve detailed movie information and cast.
 export async function getMovieDetails(movieId) {
     return await requestMovies(`/api/movies/${movieId}`);
 }
 
 
-/*
-MADELYN - MOVIE GENRES
+// MOVIE GENRES
 
-Retrieve the available movie genres.
-*/
+// Retrieve available genre names and IDs.
 export async function getGenres() {
     return await requestMovies("/api/genres");
 }
 
 
-/*
-MADELYN - MOVIES BY GENRE
+// GENRE FILTERING
 
-Retrieve movies matching a selected genre.
-*/
+// Retrieve movies matching the selected genre.
 export async function getMoviesByGenre(genreId) {
     return await requestMovies(`/api/movies/genre/${genreId}`);
 }
-
-
-/*
-========================================================
-TOM - FRONTEND INTEGRATION NOTES
-========================================================
-
-The functions above are ready for frontend use.
-
-Import the functions you need into your frontend
-JavaScript file.
-
-Example:
-
-import { getTrendingMovies } from "./api.js";
-
-getTrendingMovies()
-    .then(data => {
-        console.log(data.results);
-    })
-    .catch(error => {
-        console.error("Unable to load movies:", error);
-    });
-
-Available functions:
-
-getTrendingMovies()
-getPopularMovies()
-searchMovies(query)
-getMovieDetails(movieId)
-getGenres()
-getMoviesByGenre(genreId)
-
-IMPORTANT:
-These functions return promises containing JSON data.
-
-Tom will use the returned information to display
-movie cards, search results, details, and genres.
-
-The backend and frontend must use the same website
-origin for these relative API URLs to work.
-
-========================================================
-*/
